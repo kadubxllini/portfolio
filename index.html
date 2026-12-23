@@ -1,475 +1,328 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kadu Bellini | Desenvolvimento web e automação</title>
   <meta name="description" content="Projetos de Kadu Bellini: desenvolvimento web, integrações, automação e manutenção de aplicações. Sistemas de Informação na UFMS, Campo Grande, MS." />
-  <link rel="stylesheet" href="assets/css/style.css?v=clasure-capture" />
-  <script src="assets/js/main.js?v=scroll-performance" defer></script>
+  <meta name="theme-color" content="#131a2b" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23131a2b'/><path transform='translate(-.6 1.9) scale(.92)' fill='%23eef3ff' fill-rule='evenodd' d='M2.5 22.5C1.6 12.6 7.4 6 15 6 15.2 5 17.4 5 17.6 6.2 23.2 7.2 26.6 11.6 27 17.4 30 18 32.6 19.8 33.4 22.6 33.7 23.8 32.7 24.6 31.5 24.2 26.4 22.6 20.6 22.8 14.6 24.8 10.4 26.1 6 26.2 3.6 25.2 2.8 24.8 2.6 23.6 2.5 22.5ZM8.2 9.4H12.5V14.6C14.5 13.9 15.4 12.1 15 9.1 16.8 10 17.5 11.2 17.5 12.5 18.5 11.9 19.1 10.9 19.2 9.5 21.5 12.1 20.5 15.2 16.8 16.3L21.7 22.4H16.3L13.1 18.1 12.5 18.3V22.4H8.2Z'/></svg>" />
+  <script>
+    document.documentElement.classList.add('cena');
+    try { var t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" />
+  <link rel="stylesheet" href="assets/css/style.css?v=orbita-20" />
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
+  <script type="module" src="assets/js/main.js?v=orbita-20"></script>
 </head>
 
 <body>
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
 
-  <!-- HEADER -->
-  <header class="header-container">
-    <div class="branding">
-      <a href="#inicio" class="brand-name">Kadu Bellini</a>
-      <span class="brand-title">Desenvolvedor de Software</span>
+  <header class="topo">
+    <a href="#inicio" class="marca" aria-label="Kadu Bellini, início">
+      <svg viewBox="1 4 34 23" width="38" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2.5 22.5C1.6 12.6 7.4 6 15 6 15.2 5 17.4 5 17.6 6.2 23.2 7.2 26.6 11.6 27 17.4 30 18 32.6 19.8 33.4 22.6 33.7 23.8 32.7 24.6 31.5 24.2 26.4 22.6 20.6 22.8 14.6 24.8 10.4 26.1 6 26.2 3.6 25.2 2.8 24.8 2.6 23.6 2.5 22.5ZM8.2 9.4H12.5V14.6C14.5 13.9 15.4 12.1 15 9.1 16.8 10 17.5 11.2 17.5 12.5 18.5 11.9 19.1 10.9 19.2 9.5 21.5 12.1 20.5 15.2 16.8 16.3L21.7 22.4H16.3L13.1 18.1 12.5 18.3V22.4H8.2Z" /></svg>
+      <span>Kadu Bellini</span>
+    </a>
+    <nav class="capsula" aria-label="Navegação principal">
+      <span class="marcador" aria-hidden="true"></span>
+      <a href="#inicio">Início</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#curriculo">Currículo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="topo-acoes">
+      <button type="button" class="redondo" id="tema" aria-label="Alternar tema claro e escuro">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>
+      </button>
+      <a href="mailto:kadubxllini@gmail.com" class="pilula"><span><span class="so-largo">Vamos </span>conversar</span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
     </div>
-    <div class="menu-capsule">
-      <nav class="menu-inner" aria-label="Navegação principal">
-        <span class="menu-indicator" aria-hidden="true"></span>
-        <a href="#inicio" class="menu-tab active">Início</a>
-        <a href="#sobre" class="menu-tab">Sobre</a>
-        <a href="#projetos" class="menu-tab">Projetos</a>
-        <a href="#curriculo" class="menu-tab">Currículo</a>
-        <a href="#contato" class="menu-tab">Contato</a>
-      </nav>
-    </div>
-    <a href="mailto:kadubxllini@gmail.com" class="header-contact">Vamos conversar <span aria-hidden="true">↗</span></a>
   </header>
 
-  <main class="main-container">
+  <main>
+    <section id="inicio" class="palco" aria-label="Apresentação e projetos">
+      <span id="projetos" class="ancora"></span>
+      <div class="tela">
+        <h1 class="nome"><span aria-hidden="true">KADU</span><span class="so-leitor">Kadu Bellini, desenvolvedor de software</span></h1>
+        <img class="figura" src="assets/figura.webp?v=9" alt="" width="1480" height="1600" fetchpriority="high" />
+        <canvas class="cena3d" aria-hidden="true"></canvas>
 
-    <!-- HERO -->
-    <section id="inicio" class="hero-sec">
-      <div class="mockup-browser">
-        <div class="browser-header">
-          <div class="browser-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
+        <div class="abertura">
+          <div class="abertura-texto">
+            <p class="mono"><i></i>Desenvolvedor de software</p>
+            <p class="frase">Sites, integrações<br />e automação.</p>
           </div>
-          <div class="browser-tab-indicator">Kadu Bellini / projetos</div>
-          <div class="browser-plus">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </div>
+          <a class="mono rolar" href="#projetos">Role para ver os projetos <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6" /></svg></a>
+          <button type="button" class="chave revelar" role="switch" aria-checked="false"><span>Revelar cores</span><b></b></button>
         </div>
-        <div class="browser-content">
-          <h1 class="hero-display-title" id="typewriter-container">
-            Desenvolvendo softwares com:<br>
-            Design &amp; <span class="pixel-font">Código Limpo.</span>
-          </h1>
+
+        <div class="legenda" hidden>
+          <p class="mono"><span class="leg-n">01</span> / <span class="leg-total">07</span></p>
+          <button type="button" class="leg-abrir"><span class="leg-titulo" aria-live="polite"></span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></button>
+          <p class="mono leg-tag"></p>
         </div>
-      </div>
-
-      <p class="hero-description" style="text-align: center; margin: 32px auto 32px auto;">
-        Desenvolvimento web, integrações e automação. De uma rotina que dá trabalho a um sistema que ajuda no dia a dia.
-      </p>
-
-      <div class="action-buttons">
-        <a href="#projetos" class="btn-primary">
-          <span>Ver Projetos</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
-        <a href="#contato" class="btn-secondary">Entrar em contato</a>
+        <div class="setas" hidden>
+          <button type="button" class="redondo ant" aria-label="Projeto anterior"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg></button>
+          <button type="button" class="redondo prox" aria-label="Próximo projeto"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></button>
+        </div>
+        <div class="pontos" hidden aria-hidden="true"></div>
+        <div class="etiqueta" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- SOBRE -->
-    <section id="sobre">
-      <div class="section-header">
-        <span class="section-tag">Quem sou</span>
-        <h2 class="section-title">Sobre Mim</h2>
-      </div>
+    <section class="lista principais" aria-label="Projetos principais">
+        <article class="projeto">
+          <img src="assets/projects/clasure.webp" alt="Página inicial da Clasure" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>Clasure</h3>
+          <p class="projeto-tag">Sites / Sistemas / Integrações</p>
+          <p class="projeto-descricao">Na Clasure, desenvolvemos sites e sistemas para empresas.</p>
+          <p class="projeto-imagem">Captura da página inicial.</p>
+          <p class="projeto-codigo"></p>
+          <a class="projeto-link" href="https://clasure.com.br/" target="_blank" rel="noopener noreferrer">Conhecer a Clasure</a>
+        </article>
+        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#estocador">
+          <img src="assets/projects/estocador.webp" alt="Dashboard do estocador" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>estocador</h3>
+          <p class="projeto-tag">TypeScript / Next.js / Prisma / SQLite</p>
+          <p class="projeto-descricao">Estoque, consignação, vendas e repasses para brechós e lojas. Trabalho na ligação entre a entrada de uma peça, a venda e o acerto com o fornecedor, mantendo os dados de cada loja separados.</p>
+          <p class="projeto-imagem">Painel com dados fictícios. Componentes reais renderizados em ambiente local isolado.</p>
+          <p class="projeto-codigo">Código privado</p>
+          <a class="projeto-link" href="https://estocador.clasure.com.br" target="_blank" rel="noopener noreferrer">Visitar o estocador</a>
+        </article>
+        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#barberia">
+          <img src="assets/projects/barberia.webp" alt="Dashboard de BarberIA" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>BarberIA</h3>
+          <p class="projeto-tag">Node.js / Express / EJS / SQLite</p>
+          <p class="projeto-descricao">Agenda, profissionais, clientes, comandas e financeiro para barbearias. O trabalho inclui evitar conflitos de horário, cuidar das permissões da equipe e separar as informações de cada estabelecimento.</p>
+          <p class="projeto-imagem">Aplicação real em ambiente local, com agenda e financeiro fictícios.</p>
+          <p class="projeto-codigo">Código privado</p>
+          <a class="projeto-link" href="https://barberia.clasure.com.br" target="_blank" rel="noopener noreferrer">Conhecer o BarberIA</a>
+        </article>
+        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#heyo">
+          <img src="assets/projects/heyo.webp" alt="Site de HEYO" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>HEYO</h3>
+          <p class="projeto-tag">JavaScript / TypeScript / Node.js / SQLite</p>
+          <p class="projeto-descricao">Loja de roupas oversized e fitness integrada ao estocador. O catálogo conecta cada peça, suas cores e tamanhos ao estoque de origem; a loja reúne vitrine, contas de clientes e pedidos.</p>
+          <p class="projeto-imagem">Captura da página inicial da loja.</p>
+          <p class="projeto-codigo">Código privado</p>
+          <a class="projeto-link" href="https://useheyo.com.br" target="_blank" rel="noopener noreferrer">Visitar a HEYO</a>
+        </article>
+        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#crivo">
+          <img src="assets/projects/crivo.webp" alt="Ranking de candidatos do Crivo, com dados fictícios" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>Crivo</h3>
+          <p class="projeto-tag">Python / FastAPI / Next.js / TypeScript / Docker</p>
+          <p class="projeto-descricao">Triagem de candidatos com evidência, criada com a Trainner RH e em uso no dia a dia de um RH. Regras rastreáveis conferem cada requisito de todos os candidatos de uma vaga, e a IA lê só os melhores, com dados pessoais removidos antes do envio e teto de gasto por dia. Cada nota mostra o trecho do currículo que a comprova, o que não atende e o que falta confirmar. A decisão final continua com o recrutador.</p>
+          <p class="projeto-imagem">Tela real do sistema, com vagas e candidatos fictícios.</p>
+          <p class="projeto-codigo">Código privado</p>
+          <a class="projeto-link" href="https://crivo.clasure.com.br" target="_blank" rel="noopener noreferrer">Conhecer o Crivo</a>
+        </article>
+        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#auto-bellini-veículos">
+          <img src="assets/projects/auto-bellini.webp" alt="Site de Auto Bellini Veículos" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>Auto Bellini Veículos</h3>
+          <p class="projeto-tag">React / TypeScript / PHP / SQLite</p>
+          <p class="projeto-descricao">Vitrine de veículos com painel administrativo e integração com o Shopcar. Cuido da apresentação do estoque, da atualização das informações e da publicação na hospedagem.</p>
+          <p class="projeto-imagem">Captura do site público.</p>
+          <p class="projeto-codigo">Código privado</p>
+          <a class="projeto-link" href="https://autobelliniveiculos.com.br" target="_blank" rel="noopener noreferrer">Visitar a Auto Bellini</a>
+        </article>
+        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#casa-reke-fantasias">
+          <img src="assets/projects/casa-reke.webp" alt="Site de Casa Reke Fantasias" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>Casa Reke Fantasias</h3>
+          <p class="projeto-tag">TypeScript / React / Next.js / SQLite</p>
+          <p class="projeto-descricao">Vitrine e loja online ligada ao catálogo do estocador, com busca de peças, contas de clientes, pedidos e pagamentos. Preço e disponibilidade são conferidos no servidor.</p>
+          <p class="projeto-imagem">Captura do catálogo público.</p>
+          <p class="projeto-codigo">Código privado</p>
+          <a class="projeto-link" href="https://fantasias.clasure.com.br" target="_blank" rel="noopener noreferrer">Visitar a Casa Reke</a>
+        </article>
+    </section>
 
-      <div class="about-box">
-        <h3 class="about-lead">Olá! Sou o Kadu Bellini</h3>
-        <p class="about-text">
-          Estudo Sistemas de Informação na UFMS e trabalho com suporte na Malti Sistemas e na Trainner RH, em Campo Grande, MS. Boa parte dos meus projetos começa com algo que encontro no trabalho: dados espalhados, tarefas repetitivas ou um sistema difícil de usar.
-        </p>
-        <p class="about-text about-followup">Gosto de entender o processo, construir a solução e acompanhar o uso. Trabalho com aplicações web, integrações, SQL, Firebird e relatórios em FastReport. Também cuido da implantação e manutenção em Linux, com SSH, Docker e systemd.</p>
-      </div>
+    <section class="palco palco-aberto" aria-label="Projetos com código aberto">
+      <div class="tela">
+        <h2 class="nome longo"><span aria-hidden="true">ABERTO</span><span class="so-leitor">Outros projetos, com código aberto</span></h2>
+        <canvas class="cena3d" aria-hidden="true"></canvas>
 
-      <div class="about-academic-box">
-        <div class="academic-icon">
-          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
-          </svg>
+        <div class="abertura">
+          <div class="abertura-texto">
+            <p class="mono"><i></i>Trabalhos de estudo e ferramentas</p>
+            <p class="frase">Outros projetos,<br />com código aberto.</p>
+          </div>
         </div>
-        <div class="academic-details">
-          <p class="academic-main-text"><strong>Sistemas de Informação - UFMS (Noturno)</strong></p>
-          <p class="academic-sub-text">Desde 2024</p>
+
+        <div class="legenda" hidden>
+          <p class="mono"><span class="leg-n">01</span> / <span class="leg-total">05</span></p>
+          <button type="button" class="leg-abrir"><span class="leg-titulo" aria-live="polite"></span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></button>
+          <p class="mono leg-tag"></p>
         </div>
+        <div class="setas" hidden>
+          <button type="button" class="redondo ant" aria-label="Projeto anterior"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg></button>
+          <button type="button" class="redondo prox" aria-label="Próximo projeto"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></button>
+        </div>
+        <div class="pontos" hidden aria-hidden="true"></div>
+        <div class="etiqueta" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- PROJETOS -->
-    <section id="projetos">
-      <div class="section-header">
-        <span class="section-tag">Portfólio</span>
-        <h2 class="section-title">Projetos em que trabalho</h2>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; max-width: 580px;">
-          Sistemas e sites que misturam trabalho, estudo e ideias próprias. Aqui está o que cada um resolve.
-        </p>
-      </div>
-
-      <div class="projetos-container">
-        <article class="projeto-bloco projeto-destaque">
-          <figure class="project-figure">
-            <a href="https://clasure.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Visitar o site da Clasure">
-              <img src="assets/projects/clasure.png?v=clasure-fluid" alt="Página inicial da Clasure" width="1366" height="768" loading="lazy" decoding="async" />
-            </a>
-          </figure>
-          <div class="project-copy">
-            <p class="projeto-tag">Sites / Sistemas / Integrações</p>
-            <h3 class="projeto-titulo">Clasure</h3>
-            <p class="projeto-descricao">Na Clasure, desenvolvemos sites e sistemas para empresas.</p>
-            <div class="projeto-links"><a href="https://clasure.com.br/" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Conhecer a Clasure <span aria-hidden="true">↗</span></a></div>
-          </div>
+    <section class="lista abertos" aria-label="Projetos com código aberto">
+        <article class="projeto">
+          <img src="assets/projects/api-shopcar.webp" alt="Saída do parser da API Shopcar Clasure em um anúncio fictício" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>API Shopcar Clasure</h3>
+          <p class="projeto-tag">Node.js / Playwright</p>
+          <p class="projeto-descricao">API que captura anúncios do Shopcar para agilizar o cadastro de veículos no estoque das vitrines, com parser, fila serial e configuração privada por empresa.</p>
+          <p class="projeto-imagem">Saída real do parser, com um anúncio fictício.</p>
+          <p class="projeto-codigo">Código aberto</p>
+          <a class="projeto-link" href="https://github.com/kadubxllini/api-shopcar-clasure" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto-bloco">
-          <figure class="project-figure"><a href="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#estocador" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub: estocador"><img src="assets/projects/estocador.png?v=desktop-1366" alt="Dashboard do estocador" width="1366" height="768" loading="lazy" decoding="async" /></a><figcaption>Painel com dados fictícios. Componentes reais renderizados em ambiente local isolado.</figcaption></figure>
-          <div class="project-copy"><p class="projeto-tag">TypeScript / Next.js / Prisma / SQLite</p><h3 class="projeto-titulo">estocador</h3><p class="projeto-descricao">Estoque, consignação, vendas e repasses para brechós e lojas. Trabalho na ligação entre a entrada de uma peça, a venda e o acerto com o fornecedor, mantendo os dados de cada loja separados.</p><div class="projeto-links"><a href="https://estocador.clasure.com.br" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Visitar o estocador <span aria-hidden="true">↗</span></a></div><p class="project-private">Código privado</p></div>
+        <article class="projeto">
+          <img src="assets/projects/jarvis.webp" alt="Interface de Jarvis Acadêmico" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>Jarvis Acadêmico</h3>
+          <p class="projeto-tag">Python / RAG</p>
+          <p class="projeto-descricao">Consulta de PDFs com RAG, tarefas e estudos em Python.</p>
+          <p class="projeto-imagem">Interface real em ambiente local de demonstração.</p>
+          <p class="projeto-codigo">Código aberto</p>
+          <a class="projeto-link" href="https://github.com/kadubxllini/projeto_jarvis" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto-bloco">
-          <figure class="project-figure"><a href="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#barberia" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub: BarberIA"><img src="assets/projects/barberia.png?v=desktop-1366" alt="Dashboard de BarberIA" width="1366" height="768" loading="lazy" decoding="async" /></a><figcaption>Aplicação real em ambiente local, com agenda e financeiro fictícios.</figcaption></figure>
-          <div class="project-copy"><p class="projeto-tag">Node.js / Express / EJS / SQLite</p><h3 class="projeto-titulo">BarberIA</h3><p class="projeto-descricao">Agenda, profissionais, clientes, comandas e financeiro para barbearias. O trabalho inclui evitar conflitos de horário, cuidar das permissões da equipe e separar as informações de cada estabelecimento.</p><div class="projeto-links"><a href="https://barberia.clasure.com.br" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Conhecer o BarberIA <span aria-hidden="true">↗</span></a></div><p class="project-private">Código privado</p></div>
+        <article class="projeto">
+          <img src="assets/projects/vestebem.webp" alt="Página inicial do site VesteBem" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>VesteBem</h3>
+          <p class="projeto-tag">Java / Spring Boot / Vue.js / PostgreSQL</p>
+          <p class="projeto-descricao">E-commerce acadêmico feito em equipe com Java, Spring Boot, Vue.js e PostgreSQL.</p>
+          <p class="projeto-imagem">Interface real do VesteBem executada localmente.</p>
+          <p class="projeto-codigo">Código aberto</p>
+          <a class="projeto-link" href="https://github.com/gDABLIUolf/progweb-lojaonline" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto-bloco">
-          <figure class="project-figure"><a href="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#heyo" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub: HEYO"><img src="assets/projects/heyo.png?v=20261210" alt="Site de HEYO" width="1366" height="768" loading="lazy" decoding="async" /></a><figcaption>Captura da página inicial da loja.</figcaption></figure>
-          <div class="project-copy"><p class="projeto-tag">JavaScript / TypeScript / Node.js / SQLite</p><h3 class="projeto-titulo">HEYO</h3><p class="projeto-descricao">Loja de roupas oversized e fitness integrada ao estocador. O catálogo conecta cada peça, suas cores e tamanhos ao estoque de origem; a loja reúne vitrine, contas de clientes e pedidos.</p><div class="projeto-links"><a href="https://useheyo.com.br" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Visitar a HEYO <span aria-hidden="true">↗</span></a></div><p class="project-private">Código privado</p></div>
+        <article class="projeto">
+          <img src="assets/projects/radar.webp" alt="Interface de RADAR Trainner" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>RADAR Trainner</h3>
+          <p class="projeto-tag">Python / Flask</p>
+          <p class="projeto-descricao">Propostas, relatórios e rotinas administrativas em Python e Flask.</p>
+          <p class="projeto-imagem">Painel real com dados fictícios.</p>
+          <p class="projeto-codigo">Código aberto</p>
+          <a class="projeto-link" href="https://github.com/kadubxllini/radar-trainner" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto-bloco">
-          <figure class="project-figure"><a href="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#crivo" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub: Crivo"><img src="assets/projects/crivo.png?v=real-1" alt="Ranking de candidatos do Crivo, com dados fictícios" width="1366" height="768" loading="lazy" decoding="async" /></a><figcaption>Tela real do sistema, com vagas e candidatos fictícios.</figcaption></figure>
-          <div class="project-copy"><p class="projeto-tag">Python / FastAPI / Next.js / TypeScript / Docker</p><h3 class="projeto-titulo">Crivo</h3><p class="projeto-descricao">Triagem de candidatos com evidência, criada com a Trainner RH e em uso no dia a dia de um RH. Regras rastreáveis conferem cada requisito de todos os candidatos de uma vaga, e a IA lê só os melhores, com dados pessoais removidos antes do envio e teto de gasto por dia. Cada nota mostra o trecho do currículo que a comprova, o que não atende e o que falta confirmar. A decisão final continua com o recrutador.</p><div class="projeto-links"><a href="https://crivo.clasure.com.br" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Conhecer o Crivo <span aria-hidden="true">↗</span></a></div><p class="project-private">Código privado</p></div>
+        <article class="projeto">
+          <img src="assets/projects/presenca.webp" alt="Interface de Controle de Faltas" width="1366" height="768" loading="lazy" decoding="async" />
+          <h3>Controle de Faltas</h3>
+          <p class="projeto-tag">Node.js / SQLite</p>
+          <p class="projeto-descricao">Acompanhamento das faltas nas disciplinas da faculdade, com Node.js e SQLite.</p>
+          <p class="projeto-imagem">Painel real com dados fictícios.</p>
+          <p class="projeto-codigo">Código aberto</p>
+          <a class="projeto-link" href="https://github.com/kadubxllini/presenca" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto-bloco">
-          <figure class="project-figure"><a href="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#auto-bellini-veículos" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub: Auto Bellini Veículos"><img src="assets/projects/auto-bellini.png?v=desktop-1366" alt="Site de Auto Bellini Veículos" width="1366" height="768" loading="lazy" decoding="async" /></a><figcaption>Captura do site público.</figcaption></figure>
-          <div class="project-copy"><p class="projeto-tag">React / TypeScript / PHP / SQLite</p><h3 class="projeto-titulo">Auto Bellini Veículos</h3><p class="projeto-descricao">Vitrine de veículos com painel administrativo e integração com o Shopcar. Cuido da apresentação do estoque, da atualização das informações e da publicação na hospedagem.</p><div class="projeto-links"><a href="https://autobelliniveiculos.com.br" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Visitar a Auto Bellini <span aria-hidden="true">↗</span></a></div><p class="project-private">Código privado</p></div>
-        </article>
-        <article class="projeto-bloco">
-          <figure class="project-figure"><a href="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#casa-reke-fantasias" target="_blank" rel="noopener noreferrer" aria-label="Ver no GitHub: Casa Reke Fantasias"><img src="assets/projects/casa-reke.png?v=desktop-1366" alt="Site de Casa Reke Fantasias" width="1366" height="768" loading="lazy" decoding="async" /></a><figcaption>Captura do catálogo público.</figcaption></figure>
-          <div class="project-copy"><p class="projeto-tag">TypeScript / React / Next.js / SQLite</p><h3 class="projeto-titulo">Casa Reke Fantasias</h3><p class="projeto-descricao">Vitrine e loja online ligada ao catálogo do estocador, com busca de peças, contas de clientes, pedidos e pagamentos. Preço e disponibilidade são conferidos no servidor.</p><div class="projeto-links"><a href="https://fantasias.clasure.com.br" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Visitar a Casa Reke <span aria-hidden="true">↗</span></a></div><p class="project-private">Código privado</p></div>
-        </article>
-      </div>
-      <p class="project-note">Imagens de novembro e dezembro de 2026. Os painéis usam dados fictícios em ambientes de demonstração; as vitrines mostram páginas públicas. Clique nas imagens para conhecer cada projeto.</p>
-      <div class="public-projects"><h3>Outros projetos, com código aberto</h3><p>Trabalhos de estudo e ferramentas que também fazem parte do meu caminho.</p><div class="projetos-container"><article class="projeto-bloco">
-            <figure class="project-figure">
-              <a href="https://github.com/kadubxllini/api-shopcar-clasure" target="_blank" rel="noopener noreferrer" aria-label="Ver API Shopcar Clasure no GitHub"><img src="assets/projects/api-shopcar.png?v=2" alt="Saída do parser da API Shopcar Clasure em um anúncio fictício" width="1366" height="768" loading="lazy" decoding="async" /></a>
-              <figcaption>Saída real do parser, com um anúncio fictício.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <p class="projeto-tag">Node.js / Playwright</p>
-              <h4 class="projeto-titulo">API Shopcar Clasure</h4>
-              <p class="projeto-descricao">API que captura anúncios do Shopcar para agilizar o cadastro de veículos no estoque das vitrines, com parser, fila serial e configuração privada por empresa.</p>
-              <div class="projeto-links"><a href="https://github.com/kadubxllini/api-shopcar-clasure" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
-              <p class="project-private">Código aberto</p>
-            </div>
-          </article><article class="projeto-bloco">
-            <figure class="project-figure">
-              <a href="https://github.com/kadubxllini/projeto_jarvis" target="_blank" rel="noopener noreferrer" aria-label="Ver Jarvis Acadêmico no GitHub"><img src="assets/projects/jarvis.png?v=desktop-1366" alt="Interface de Jarvis Acadêmico" width="1366" height="768" loading="lazy" decoding="async" /></a>
-              <figcaption>Interface real em ambiente local de demonstração.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <p class="projeto-tag">Python / RAG</p>
-              <h4 class="projeto-titulo">Jarvis Acadêmico</h4>
-              <p class="projeto-descricao">Consulta de PDFs com RAG, tarefas e estudos em Python.</p>
-              <div class="projeto-links"><a href="https://github.com/kadubxllini/projeto_jarvis" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
-              <p class="project-private">Código aberto</p>
-            </div>
-          </article><article class="projeto-bloco">
-            <figure class="project-figure">
-              <a href="https://github.com/gDABLIUolf/progweb-lojaonline" target="_blank" rel="noopener noreferrer" aria-label="Ver VesteBem no GitHub"><img src="assets/projects/vestebem.png?v=desktop-1366" alt="Página inicial do site VesteBem" width="1366" height="768" loading="lazy" decoding="async" /></a>
-              <figcaption>Interface real do VesteBem executada localmente.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <p class="projeto-tag">Java / Spring Boot / Vue.js / PostgreSQL</p>
-              <h4 class="projeto-titulo">VesteBem</h4>
-              <p class="projeto-descricao">E-commerce acadêmico feito em equipe com Java, Spring Boot, Vue.js e PostgreSQL.</p>
-              <div class="projeto-links"><a href="https://github.com/gDABLIUolf/progweb-lojaonline" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
-              <p class="project-private">Código aberto</p>
-            </div>
-          </article><article class="projeto-bloco">
-            <figure class="project-figure">
-              <a href="https://github.com/kadubxllini/radar-trainner" target="_blank" rel="noopener noreferrer" aria-label="Ver RADAR Trainner no GitHub"><img src="assets/projects/radar.png?v=visual-2026" alt="Interface de RADAR Trainner" width="1366" height="768" loading="lazy" decoding="async" /></a>
-              <figcaption>Painel real com dados fictícios.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <p class="projeto-tag">Python / Flask</p>
-              <h4 class="projeto-titulo">RADAR Trainner</h4>
-              <p class="projeto-descricao">Propostas, relatórios e rotinas administrativas em Python e Flask.</p>
-              <div class="projeto-links"><a href="https://github.com/kadubxllini/radar-trainner" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
-              <p class="project-private">Código aberto</p>
-            </div>
-          </article><article class="projeto-bloco">
-            <figure class="project-figure">
-              <a href="https://github.com/kadubxllini/presenca" target="_blank" rel="noopener noreferrer" aria-label="Ver Controle de Faltas no GitHub"><img src="assets/projects/presenca.png?v=desktop-1366" alt="Interface de Controle de Faltas" width="1366" height="768" loading="lazy" decoding="async" /></a>
-              <figcaption>Painel real com dados fictícios.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <p class="projeto-tag">Node.js / SQLite</p>
-              <h4 class="projeto-titulo">Controle de Faltas</h4>
-              <p class="projeto-descricao">Acompanhamento das faltas nas disciplinas da faculdade, com Node.js e SQLite.</p>
-              <div class="projeto-links"><a href="https://github.com/kadubxllini/presenca" target="_blank" rel="noopener noreferrer" class="projeto-link-btn">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
-              <p class="project-private">Código aberto</p>
-            </div>
-          </article></div></div>
-      <!-- CARROSSEL DE HABILIDADES -->
-      <div class="skills-carousel-container" id="skills-carousel">
-        <div class="skills-carousel-track" id="skills-track">
-          <div class="skills-carousel-group">
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" />
-              <span>Next.js</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" />
-              <span>React</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
-                alt="TypeScript" />
-              <span>TypeScript</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
-                alt="Tailwind CSS" />
-              <span>Tailwind CSS</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" />
-              <span>Node.js</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" />
-              <span>HTML5</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" />
-              <span>CSS3</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                alt="JavaScript" />
-              <span>JavaScript</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" />
-              <span>PHP</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" />
-              <span>Python</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" />
-              <span>Java</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" />
-              <span>C</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite" />
-              <span>SQLite</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                alt="PostgreSQL" />
-              <span>PostgreSQL</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" />
-              <span>MySQL</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" />
-              <span>Docker</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" />
-              <span>Git</span>
-            </div>
-          </div>
-          <!-- Loop infinito -->
-          <div class="skills-carousel-group">
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" />
-              <span>Next.js</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" />
-              <span>React</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
-                alt="TypeScript" />
-              <span>TypeScript</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
-                alt="Tailwind CSS" />
-              <span>Tailwind CSS</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" />
-              <span>Node.js</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" />
-              <span>HTML5</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" />
-              <span>CSS3</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                alt="JavaScript" />
-              <span>JavaScript</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" />
-              <span>PHP</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" />
-              <span>Python</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" />
-              <span>Java</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" />
-              <span>C</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite" />
-              <span>SQLite</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                alt="PostgreSQL" />
-              <span>PostgreSQL</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" />
-              <span>MySQL</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" />
-              <span>Docker</span>
-            </div>
-            <div class="skill-logo-card">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" />
-              <span>Git</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
-    <section id="curriculo">
-      <div class="section-header">
-        <span class="section-tag">Minha história</span>
-        <h2 class="section-title">Currículo</h2>
-        <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 6px; max-width: 580px;">
-          Um resumo das minhas experiências de trabalho, estudos e do que aprendi no caminho.
-        </p>
-      </div>
 
-      <div class="curriculo-timeline">
-        <!-- Item 1: Experiência -->
-        <div class="curriculo-timeline-item">
-          <div class="curriculo-timeline-dot"></div>
-          <div class="curriculo-timeline-content">
-            <div class="curriculo-item-header">
-              <div class="curriculo-item-titles">
-                <h4 class="curriculo-item-title">Trainner Recursos Humanos</h4>
-                <span class="curriculo-item-sub">Estagiário</span>
-              </div>
-              <span class="curriculo-item-date">04/2024 - Presente</span>
-            </div>
-            <p class="curriculo-item-desc">Na Trainner, trabalho com bancos de dados, consultas e ferramentas para as rotinas internas. Também presto suporte técnico e ajudo no cadastro e na divulgação de vagas.</p>
-          </div>
+
+    <div class="faixa" role="group" aria-label="Tecnologias que uso">
+      <div class="trilho"><ul>
+        <li class="escuro"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" width="76" height="76" loading="lazy" />Next.js</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="76" height="76" loading="lazy" />React</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" width="76" height="76" loading="lazy" />TypeScript</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="76" height="76" loading="lazy" />Tailwind CSS</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="76" height="76" loading="lazy" />Node.js</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="76" height="76" loading="lazy" />HTML5</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="76" height="76" loading="lazy" />CSS3</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="76" height="76" loading="lazy" />JavaScript</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="76" height="76" loading="lazy" />PHP</li>
+      </ul></div>
+      <div class="trilho"><ul>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="76" height="76" loading="lazy" />Python</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="76" height="76" loading="lazy" />Java</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/c/c-original.svg" alt="" width="76" height="76" loading="lazy" />C</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" width="76" height="76" loading="lazy" />SQLite</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" width="76" height="76" loading="lazy" />PostgreSQL</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="76" height="76" loading="lazy" />MySQL</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="76" height="76" loading="lazy" />Docker</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="76" height="76" loading="lazy" />Git</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="" width="76" height="76" loading="lazy" />Linux</li>
+      </ul></div>
+    </div>
+
+    <section id="sobre" class="bloco">
+      <div class="cabeca"><h2>Sobre mim</h2></div>
+      <div class="sobre-grade">
+        <div class="painel sobre-texto">
+          <p class="destaque">Boa parte dos meus projetos começa com algo que encontro no trabalho: dados espalhados, tarefas repetitivas ou um sistema difícil de usar.</p>
+          <p>Estudo Sistemas de Informação na UFMS e trabalho com suporte na Malti Sistemas e na Trainner RH, em Campo Grande, MS.</p>
+          <p>Gosto de entender o processo, construir a solução e acompanhar o uso. Trabalho com aplicações web, integrações, SQL, Firebird e relatórios em FastReport. Também cuido da implantação e manutenção em Linux, com SSH, Docker e systemd.</p>
         </div>
-
-        <!-- Item 2: Experiência -->
-        <div class="curriculo-timeline-item">
-          <div class="curriculo-timeline-dot"></div>
-          <div class="curriculo-timeline-content">
-            <div class="curriculo-item-header">
-              <div class="curriculo-item-titles">
-                <h4 class="curriculo-item-title">Malti Sistemas</h4>
-                <span class="curriculo-item-sub">Suporte Técnico N1</span>
-              </div>
-              <span class="curriculo-item-date">07/2026 - Presente</span>
-            </div>
-            <p class="curriculo-item-desc">Na Malti, atendo usuários do MaltiUp no suporte N1. Investigo dúvidas, erros e inconsistências, oriento o uso do sistema e acompanho os chamados até a solução.</p>
-          </div>
+        <div class="painel sobre-eu">
+          <img src="assets/figura.webp?v=9" alt="Personagem 3D do Kadu, de boné e camisa preta" width="1480" height="1600" loading="lazy" />
+          <div class="sobre-curso"><h3>Sistemas de Informação</h3><p>UFMS, noturno, desde 2024</p></div>
         </div>
       </div>
     </section>
 
-    <!-- CONTATO -->
-    <section id="contato" class="contact-sec">
-      <span class="contact-tag">Bora conversar?</span>
-      <h2 class="contact-title">Entre em contato!</h2>
-      <p class="contact-lead">
-        Quer conversar sobre um projeto ou uma oportunidade? Pode me chamar por e-mail, LinkedIn ou WhatsApp.
-      </p>
-
-      <div class="contact-channels">
-        <!-- Email -->
-        <a href="mailto:kadubxllini@gmail.com" class="contact-channel-item">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span>kadubxllini@gmail.com</span>
-        </a>
-        <!-- Telefone -->
-        <a href="tel:+5567999545408" class="contact-channel-item">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-          <span>(67) 99954-5408</span>
-        </a>
+    <section id="curriculo" class="bloco">
+      <div class="cabeca">
+        <h2>Currículo</h2>
+        <p>Um resumo das minhas experiências de trabalho e do que aprendi no caminho.</p>
       </div>
-
-      <div class="contact-social">
-        <a href="https://github.com/kadubxllini" class="contact-social-btn" aria-label="GitHub" target="_blank">
-          <img src="https://img.icons8.com/?size=34&id=WCL5hPLvhUjQ&format=png&color=ffffff" alt="GitHub" />
-        </a>
-        <a href="https://www.linkedin.com/in/kadubxllini" class="contact-social-btn" aria-label="LinkedIn"
-          target="_blank">
-          <img src="https://img.icons8.com/?size=33&id=NTCUeTIie8CC&format=png&color=ffffff" alt="LinkedIn" />
-        </a>
-        <a href="https://wa.me/5567999545408" class="contact-social-btn" aria-label="Whatsapp" target="_blank">
-          <img src="https://img.icons8.com/?size=33&id=ocJH9t0GGj7Y&format=png&color=ffffff" alt="Whatsapp" />
-        </a>
-      </div>
+      <ol class="empregos">
+        <li class="painel inclina">
+          <div class="emprego-topo"><h3>Malti Sistemas</h3><p class="mono data">07/2026 até hoje</p></div>
+          <p class="cargo">Suporte Técnico N1</p>
+          <p>Na Malti, atendo usuários do MaltiUp no suporte N1. Investigo dúvidas, erros e inconsistências, oriento o uso do sistema e acompanho os chamados até a solução.</p>
+        </li>
+        <li class="painel inclina">
+          <div class="emprego-topo"><h3>Trainner Recursos Humanos</h3><p class="mono data">04/2024 até hoje</p></div>
+          <p class="cargo">Estagiário</p>
+          <p>Na Trainner, trabalho com bancos de dados, consultas e ferramentas para as rotinas internas. Também presto suporte técnico e ajudo no cadastro e na divulgação de vagas.</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- RODAPÉ -->
-    <footer>
-      <p>© 2026 Kadu Bellini • Desenvolvedor de Software.</p>
-      <div class="footer-nav">
-        <a href="#inicio" class="footer-nav-link">INÍCIO</a>
-        <a href="#sobre" class="footer-nav-link">SOBRE</a>
-        <a href="#projetos" class="footer-nav-link">PROJETOS</a>
-        <a href="#curriculo" class="footer-nav-link">CURRÍCULO</a>
-        <a href="#contato" class="footer-nav-link">CONTATO</a>
+    <section id="contato" class="bloco">
+      <div class="painel contato">
+        <div>
+          <h2>Entre em contato!</h2>
+          <p>Quer conversar sobre um projeto ou uma oportunidade? Pode me chamar por e-mail, LinkedIn ou WhatsApp.</p>
+          <div class="redes">
+            <a class="redondo" href="https://github.com/kadubxllini" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i style="--icone:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg)"></i></a>
+            <a class="redondo" href="https://www.linkedin.com/in/kadubxllini" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i style="--icone:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linkedin.svg)"></i></a>
+            <a class="redondo" href="https://wa.me/5567999545408" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i style="--icone:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/whatsapp.svg)"></i></a>
+          </div>
+        </div>
+        <div class="diretos">
+          <a href="mailto:kadubxllini@gmail.com">kadubxllini@gmail.com <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+          <a href="tel:+5567999545408">(67) 99954-5408 <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+        </div>
       </div>
-    </footer>
-
+    </section>
   </main>
 
+  <footer>
+    <div class="rodape">
+      <p>© 2026 Kadu Bellini</p>
+      <nav aria-label="Rodapé"><a href="#inicio">Início</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#curriculo">Currículo</a><a href="#contato">Contato</a></nav>
+    </div>
+    <p class="nota">Os painéis nas imagens usam dados fictícios em ambientes de demonstração; as vitrines mostram páginas públicas, capturadas em novembro e dezembro de 2026.</p>
+    <p class="gigante" aria-hidden="true">BELLINI</p>
+  </footer>
+
+  <dialog id="detalhe" aria-labelledby="det-titulo">
+    <button type="button" class="redondo fechar" aria-label="Fechar"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <div class="det-grade">
+      <img id="det-img" alt="" width="1366" height="768" />
+      <div class="det-texto">
+        <p class="mono" id="det-n"></p>
+        <h2 id="det-titulo"></h2>
+        <p id="det-desc"></p>
+        <dl>
+          <div><dt class="mono">Feito com</dt><dd id="det-tag"></dd></div>
+          <div><dt class="mono">Código</dt><dd id="det-cod"></dd></div>
+          <div><dt class="mono">Imagem</dt><dd id="det-cap"></dd></div>
+        </dl>
+        <div class="det-acoes">
+          <a class="pilula" id="det-link" target="_blank" rel="noopener noreferrer"><span></span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+          <button type="button" id="det-prox">Próximo projeto <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 
 </html>
