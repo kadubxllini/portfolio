@@ -401,6 +401,15 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
     }
     if (alvo) etiqueta.style.transform = `translate(${Math.min(rato.x + 16, W - etiqueta.offsetWidth - 12)}px, ${Math.max(8, rato.y - 44)}px)`;
 
+    // durante a fenda, a cópia da página mostra esta mesma cena no tema antigo
+    const { copia } = canvas;
+    if (copia) {
+      const agoraClaro = comum.uClaro.value;
+      comum.uClaro.value = copia.claro;
+      r.render(cena, cam);
+      copia.ctx.clearRect(0, 0, canvas.width, canvas.height); copia.ctx.drawImage(canvas, 0, 0);
+      comum.uClaro.value = agoraClaro;
+    }
     r.render(cena, cam);
   }
 

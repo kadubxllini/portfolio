@@ -1,4 +1,4 @@
-:root {
+:root, [data-tema='escuro'] {
   --fundo-a: #171f33;
   --fundo-b: #0a0d10;
   --tinta: #eef3ff;
@@ -11,6 +11,7 @@
   --lado: clamp(1.15rem, 3.7vw, 4.5rem);
   --sans: 'Geist', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
+  --inverte: invert(1);
   color-scheme: dark;
 }
 
@@ -24,6 +25,7 @@
   --ponto: #3f49d8;
   --painel-a: #e9eef7;
   --painel-b: #dbe2ed;
+  --inverte: none;
   color-scheme: light;
 }
 
@@ -170,8 +172,7 @@ html:not(.pronta) .chave { visibility: hidden; }
 .trilho li { width: clamp(9rem, 14.5vw, 14rem); display: grid; justify-items: center; gap: 1rem; font-size: 1.05rem; font-weight: 500; }
 .trilho img { width: clamp(3.6rem, 5.6vw, 5.4rem); height: auto; aspect-ratio: 1; transition: scale .3s cubic-bezier(.2,.8,.2,1); }
 .trilho li:hover img { scale: 1.12; }
-.trilho .escuro img { filter: invert(1); }
-[data-tema='claro'] .trilho .escuro img { filter: none; }
+.trilho .escuro img { filter: var(--inverte); }
 
 .sobre-grade { display: grid; grid-template-columns: 1.9fr 1fr; gap: 1.25rem; }
 .sobre-texto { display: flex; flex-direction: column; gap: 1.2rem; color: var(--suave); }
@@ -248,3 +249,14 @@ dialog[open] { animation: surge .35s; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Fenda da troca de tema (fenda.js): .copia é a página no tema antigo, por cima da verdadeira */
+.copia, .fenda { position: fixed; left: 0; top: 0; pointer-events: none; }
+.fenda { z-index: 999; }
+.copia {
+  z-index: 998; height: 100%; overflow: hidden; background: var(--fundo-b); color: var(--tinta);
+  font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; will-change: transform;
+}
+.copia > div { height: 100%; overflow: hidden; scroll-behavior: auto; }
+.copia * { animation: none !important; }
+html.tremendo { overflow-x: hidden; }

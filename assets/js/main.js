@@ -1,5 +1,6 @@
 // Dados dos projetos vêm do próprio HTML (.lista), que também serve de plano B sem WebGL.
-import { iniciarPagina } from './pagina.js?v=orbita-23';
+import { iniciarPagina } from './pagina.js?v=orbita-35';
+import { ensaiarFenda, trocarComFenda } from './fenda.js?v=orbita-35';
 
 const $ = (s) => document.querySelector(s);
 const raiz = document.documentElement;
@@ -25,7 +26,7 @@ $('#tema').addEventListener('click', () => {
     raiz.dataset.tema = raiz.dataset.tema === 'claro' ? 'escuro' : 'claro';
     try { localStorage.setItem('tema', raiz.dataset.tema); } catch { /* navegação privada */ }
   };
-  if (document.startViewTransition && !calmo) document.startViewTransition(trocar);
+  if (!calmo) trocarComFenda(trocar);
   else trocar();
 });
 
@@ -87,7 +88,7 @@ const roletas = [
   { palco: palcos[1], projetos: projetos.slice(corte), primeiro: corte },
 ];
 try {
-  const { iniciar, altura } = await import('./orbita.js?v=orbita-23');
+  const { iniciar, altura } = await import('./orbita.js?v=orbita-35');
   for (const { palco, projetos: ps } of roletas) {
     palco.style.setProperty('--altura-palco', altura(ps.length));
     palco.querySelector('.leg-total').textContent = dois(ps.length);
@@ -100,3 +101,4 @@ try {
   $('.lista').before($('#projetos'));
   $('#projetos').style.position = 'static';
 }
+if (!calmo) ensaiarFenda();
