@@ -137,7 +137,7 @@ export const altura = (n) => `${(1 + (n - 1) * PASSO + 0.35 + 1) * 100}vh`;
 
 /* Uma roleta: cartões em órbita que viram galeria com a rolagem.
    Com `figura`, a abertura fica em cinza e o cursor revela as cores; sem ela, tudo já nasce colorido. */
-export async function iniciar({ palco, projetos, primeiro = 0, figura = false, abrir, calmo, dois }) {
+export async function iniciar({ palco, projetos, primeiro = 0, figura = false, abrir, calmo }) {
   const $ = (s) => palco.querySelector(s);
   const tela = $('.tela'), canvas = $('.cena3d'), nome = $('.nome');
   const abertura = $('.abertura'), legenda = $('.legenda'), setas = $('.setas'), pontos = $('.pontos'), etiqueta = $('.etiqueta');
@@ -238,7 +238,6 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
     if (i === atual) return;
     atual = i;
     const p = projetos[i], t = $('.leg-titulo');
-    $('.leg-n').textContent = dois(i + 1);
     t.textContent = p.titulo;
     t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca');
     $('.leg-tag').textContent = p.tag;

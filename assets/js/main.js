@@ -1,6 +1,6 @@
 // Dados dos projetos vêm do próprio HTML (.lista), que também serve de plano B sem WebGL.
-import { iniciarPagina } from './pagina.js?v=orbita-49';
-import { ensaiarFenda, trocarComFenda } from './fenda.js?v=orbita-49';
+import { iniciarPagina } from './pagina.js?v=orbita-64';
+import { ensaiarFenda, trocarComFenda } from './fenda.js?v=orbita-64';
 
 const $ = (s) => document.querySelector(s);
 const raiz = document.documentElement;
@@ -20,7 +20,6 @@ export const projetos = [...document.querySelectorAll('.projeto')].map((el) => (
   rotulo: el.querySelector('.projeto-link').textContent,
 }));
 
-const dois = (n) => String(n).padStart(2, '0');
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Tema */
@@ -236,12 +235,11 @@ const roletas = [
   { palco: palcos[1], projetos: projetos.slice(corte), primeiro: corte },
 ];
 try {
-  const { iniciar, altura } = await import('./orbita.js?v=orbita-49');
+  const { iniciar, altura } = await import('./orbita.js?v=orbita-64');
   for (const { palco, projetos: ps } of roletas) {
     palco.style.setProperty('--altura-palco', altura(ps.length));
-    palco.querySelector('.leg-total').textContent = dois(ps.length);
   }
-  for (const r of roletas) await iniciar({ ...r, abrir, calmo, dois });
+  for (const r of roletas) await iniciar({ ...r, abrir, calmo });
 } catch (e) {
   console.warn('Cena 3D indisponível, usando a lista.', e);
   raiz.classList.remove('cena', 'pronta');
