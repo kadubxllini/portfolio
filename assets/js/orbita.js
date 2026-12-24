@@ -165,12 +165,25 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
 
   /* Texturas */
   const carregador = new THREE.TextureLoader();
+  // internet ruim: tenta mais duas vezes antes de desistir de uma imagem
+  const baixar = async (url) => {
+    for (const espera of [400, 1200]) {
+      try { return await carregador.loadAsync(url); } catch { await new Promise((ok) => setTimeout(ok, espera)); }
+    }
+    return carregador.loadAsync(url);
+  };
   const textura = async (url) => {
-    const t = await carregador.loadAsync(url);
+    const t = await baixar(url);
     t.anisotropy = Math.min(16, r.capabilities.getMaxAnisotropy());
     return t;
   };
-  const [figTex, ...texs] = await Promise.all([figura ? textura('assets/figura.webp?v=9') : null, ...projetos.map((p) => textura(p.img))]);
+  // se a imagem de um projeto não vier, só o cartão dele fica liso, na cor do projeto
+  const lisa = (cor) => {
+    const n = new THREE.Color(cor).getHex(), t = new THREE.DataTexture(new Uint8Array([n >> 16, (n >> 8) & 255, n & 255, 255]), 1, 1);
+    t.needsUpdate = true;
+    return t;
+  };
+  const [figTex, ...texs] = await Promise.all([figura ? textura('assets/figura.webp?v=9') : null, ...projetos.map((p) => textura(p.img).catch(() => lisa(p.cor)))]);
 
   /* Figura */
   const fig = figura && new THREE.Mesh(new THREE.PlaneGeometry(figTex.image.width / figTex.image.height, 1), new THREE.ShaderMaterial({

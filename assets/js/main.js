@@ -1,6 +1,6 @@
 // Dados dos projetos vêm do próprio HTML (.lista), que também serve de plano B sem WebGL.
-import { iniciarPagina } from './pagina.js?v=orbita-64';
-import { ensaiarFenda, trocarComFenda } from './fenda.js?v=orbita-64';
+import { iniciarPagina } from './pagina.js?v=orbita-66';
+import { ensaiarFenda, trocarComFenda } from './fenda.js?v=orbita-66';
 
 const $ = (s) => document.querySelector(s);
 const raiz = document.documentElement;
@@ -235,7 +235,7 @@ const roletas = [
   { palco: palcos[1], projetos: projetos.slice(corte), primeiro: corte },
 ];
 try {
-  const { iniciar, altura } = await import('./orbita.js?v=orbita-64');
+  const { iniciar, altura } = await import('./orbita.js?v=orbita-66');
   for (const { palco, projetos: ps } of roletas) {
     palco.style.setProperty('--altura-palco', altura(ps.length));
   }

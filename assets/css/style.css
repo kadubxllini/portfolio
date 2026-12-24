@@ -211,6 +211,8 @@ html:not(.pronta) .chave { visibility: hidden; }
 .faixas h3 { grid-column: 1 / -1; font-size: clamp(2rem, 5vw, 6rem); line-height: 1; font-weight: 1000; font-stretch: 151%; letter-spacing: -.02em; white-space: nowrap; transition: color .3s; }
 .quando { font-weight: 650; text-wrap: balance; }
 .feito { color: var(--suave); text-wrap: pretty; transition: color .3s; }
+/* segundo cargo na mesma empresa */
+.faixas .feito ~ .quando, .faixas .feito ~ .feito { margin-top: .7rem; }
 
 /* Formação: fora das faixas, porque não é emprego */
 .curso { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem clamp(2rem, 4.5vw, 6rem); align-items: start; margin-top: clamp(1.5rem, 3vw, 3.5rem); }
@@ -322,6 +324,8 @@ figcaption { margin-top: .6rem; }
   .curso h3 { font-size: 5.6vw; }
   .faixas h3 { font-size: 8.8vw; }
   .faixas .quando { margin: .7rem 0 .5rem; }
+  .faixas .feito ~ .quando { margin-top: 1.6rem; }
+  .faixas .feito ~ .feito { margin-top: 0; }
   .contato-texto { padding: 1.5rem 0 2rem; }
   .email { font-size: 5.5vw; }
   .canais .pilula { flex: 1 1 100%; justify-content: center; }
