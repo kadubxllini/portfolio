@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" />
-  <link rel="stylesheet" href="assets/css/style.css?v=orbita-35" />
+  <link rel="stylesheet" href="assets/css/style.css?v=orbita-49" />
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" } }</script>
-  <script type="module" src="assets/js/main.js?v=orbita-35"></script>
+  <script type="module" src="assets/js/main.js?v=orbita-49"></script>
 </head>
 
 <body>
@@ -76,65 +76,72 @@
     </section>
 
     <section class="lista principais" aria-label="Projetos principais">
-        <article class="projeto">
+        <article class="projeto" data-cor="#ff741b" data-tinta="#170b03">
           <img src="assets/projects/clasure.webp?v=2" alt="Página inicial da Clasure" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>Clasure</h3>
-          <p class="projeto-tag">Sites / Sistemas / Integrações</p>
-          <p class="projeto-descricao">Na Clasure, desenvolvemos sites e sistemas para empresas.</p>
+          <p class="projeto-tag">HTML / CSS / JavaScript</p>
+          <p class="projeto-descricao">Na Clasure, desenvolvemos sites e sistemas para empresas. O site apresenta os serviços e mostra como a equipe trabalha.</p>
+          <p class="projeto-como">Páginas em <b>HTML</b>, <b>CSS</b> e <b>JavaScript</b>, sem framework. A abertura, o menu e os ícones animados são scripts próprios.</p>
           <p class="projeto-imagem">Captura da página inicial.</p>
           <p class="projeto-codigo"></p>
           <a class="projeto-link" href="https://clasure.com.br/" target="_blank" rel="noopener noreferrer">Conhecer a Clasure</a>
         </article>
-        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#estocador">
+        <article class="projeto" data-cor="#e4e4e7" data-tinta="#18181b" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#estocador">
           <img src="assets/projects/estocador.webp?v=2" alt="Dashboard do estocador" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>estocador</h3>
-          <p class="projeto-tag">TypeScript / Next.js / Prisma / SQLite</p>
+          <p class="projeto-tag">TypeScript / React / Next.js / Prisma / SQLite</p>
           <p class="projeto-descricao">Estoque, consignação, vendas e repasses para brechós e lojas. Trabalho na ligação entre a entrada de uma peça, a venda e o acerto com o fornecedor, mantendo os dados de cada loja separados.</p>
+          <p class="projeto-como">Painel em <b>React</b> e <b>TypeScript</b>, com o <b>Next.js</b> cuidando das telas e da API. O <b>Prisma</b> conversa com o <b>SQLite</b>, e cada loja tem um banco só dela. Os gráficos usam <b>Recharts</b> e os relatórios saem em PDF com <b>jsPDF</b>.</p>
           <p class="projeto-imagem">Painel com dados fictícios. Componentes reais renderizados em ambiente local isolado.</p>
           <p class="projeto-codigo">Código privado</p>
           <a class="projeto-link" href="https://estocador.clasure.com.br" target="_blank" rel="noopener noreferrer">Visitar o estocador</a>
         </article>
-        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#barberia">
+        <article class="projeto" data-cor="#c9a84c" data-tinta="#0d0d0d" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#barberia">
           <img src="assets/projects/barberia.webp?v=2" alt="Dashboard de BarberIA" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>BarberIA</h3>
           <p class="projeto-tag">Node.js / Express / EJS / SQLite</p>
           <p class="projeto-descricao">Agenda, profissionais, clientes, comandas e financeiro para barbearias. O trabalho inclui evitar conflitos de horário, cuidar das permissões da equipe e separar as informações de cada estabelecimento.</p>
+          <p class="projeto-como"><b>Node.js</b> e <b>Express</b> no servidor, com as telas montadas em <b>EJS</b>. Os dados ficam em <b>SQLite</b>, separados por barbearia, e o <b>GSAP</b> anima o painel.</p>
           <p class="projeto-imagem">Aplicação real em ambiente local, com agenda e financeiro fictícios.</p>
           <p class="projeto-codigo">Código privado</p>
           <a class="projeto-link" href="https://barberia.clasure.com.br" target="_blank" rel="noopener noreferrer">Conhecer o BarberIA</a>
         </article>
-        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#heyo">
+        <article class="projeto" data-cor="#c5aad8" data-tinta="#161616" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#heyo">
           <img src="assets/projects/heyo.webp?v=2" alt="Site de HEYO" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>HEYO</h3>
-          <p class="projeto-tag">JavaScript / TypeScript / Node.js / SQLite</p>
+          <p class="projeto-tag">JavaScript / Node.js / SQLite</p>
           <p class="projeto-descricao">Loja de roupas oversized e fitness integrada ao estocador. O catálogo conecta cada peça, suas cores e tamanhos ao estoque de origem; a loja reúne vitrine, contas de clientes e pedidos.</p>
+          <p class="projeto-como">Vitrine e painel em <b>JavaScript</b> puro, com servidor em <b>Node.js</b> sem framework e dados em <b>SQLite</b>. Produtos e estoque vêm do estocador, e a integração de pagamento é com a <b>InfinitePay</b>. Só a newsletter usa <b>React</b> e <b>TypeScript</b>.</p>
           <p class="projeto-imagem">Captura da página inicial da loja.</p>
           <p class="projeto-codigo">Código privado</p>
           <a class="projeto-link" href="https://useheyo.com.br" target="_blank" rel="noopener noreferrer">Visitar a HEYO</a>
         </article>
-        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#crivo">
+        <article class="projeto" data-cor="#4db6dc" data-tinta="#0c1c33" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#crivo">
           <img src="assets/projects/crivo.webp?v=2" alt="Ranking de candidatos do Crivo, com dados fictícios" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>Crivo</h3>
-          <p class="projeto-tag">Python / FastAPI / Next.js / TypeScript / Docker</p>
-          <p class="projeto-descricao">Triagem de candidatos com evidência, criada com a Trainner RH e em uso no dia a dia de um RH. Regras rastreáveis conferem cada requisito de todos os candidatos de uma vaga, e a IA lê só os melhores, com dados pessoais removidos antes do envio e teto de gasto por dia. Cada nota mostra o trecho do currículo que a comprova, o que não atende e o que falta confirmar. A decisão final continua com o recrutador.</p>
+          <p class="projeto-tag">Python / FastAPI / Next.js / TypeScript / SQLite / Docker</p>
+          <p class="projeto-descricao">Triagem de candidatos com evidência, criada com a Trainner RH e em uso no dia a dia de um RH. Cada nota mostra o trecho do currículo que a comprova, o que não atende e o que falta confirmar. A decisão final continua com o recrutador.</p>
+          <p class="projeto-como">A triagem roda em <b>Python</b> com <b>FastAPI</b>, e a interface em <b>Next.js</b> e <b>TypeScript</b>. Regras rastreáveis conferem todos os candidatos, e a IA lê só os melhores, sem dados pessoais e com teto de gasto por dia. Cada empresa tem seu banco <b>SQLite</b>, e tudo sobe em <b>Docker</b>.</p>
           <p class="projeto-imagem">Tela real do sistema, com vagas e candidatos fictícios.</p>
           <p class="projeto-codigo">Código privado</p>
           <a class="projeto-link" href="https://crivo.clasure.com.br" target="_blank" rel="noopener noreferrer">Conhecer o Crivo</a>
         </article>
-        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#auto-bellini-veículos">
+        <article class="projeto" data-cor="#b10924" data-tinta="#ffffff" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#auto-bellini-veículos">
           <img src="assets/projects/auto-bellini.webp?v=2" alt="Site de Auto Bellini Veículos" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>Auto Bellini Veículos</h3>
           <p class="projeto-tag">React / TypeScript / PHP / SQLite</p>
           <p class="projeto-descricao">Vitrine de veículos com painel administrativo e integração com o Shopcar. Cuido da apresentação do estoque, da atualização das informações e da publicação na hospedagem.</p>
+          <p class="projeto-como">Site e painel em <b>React</b> e <b>TypeScript</b>, montados com <b>Vite</b> e <b>Tailwind</b>. A API é em <b>PHP</b> com <b>SQLite</b>, na HostGator, e o estoque é importado do Shopcar.</p>
           <p class="projeto-imagem">Captura do site público.</p>
           <p class="projeto-codigo">Código privado</p>
           <a class="projeto-link" href="https://autobelliniveiculos.com.br" target="_blank" rel="noopener noreferrer">Visitar a Auto Bellini</a>
         </article>
-        <article class="projeto" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#casa-reke-fantasias">
+        <article class="projeto" data-cor="#562467" data-tinta="#fffdf9" data-detalhes="https://github.com/kadubxllini/kadubxllini/blob/main/PROJETOS.md#casa-reke-fantasias">
           <img src="assets/projects/casa-reke.webp?v=2" alt="Site de Casa Reke Fantasias" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>Casa Reke Fantasias</h3>
-          <p class="projeto-tag">TypeScript / React / Next.js / SQLite</p>
+          <p class="projeto-tag">TypeScript / React / Vinext / Drizzle / SQLite</p>
           <p class="projeto-descricao">Vitrine e loja online ligada ao catálogo do estocador, com busca de peças, contas de clientes, pedidos e pagamentos. Preço e disponibilidade são conferidos no servidor.</p>
+          <p class="projeto-como"><b>React</b> e <b>TypeScript</b> com os recursos do <b>Next.js</b>, rodando em <b>Vinext</b> sobre o <b>Vite</b>. O <b>Drizzle</b> cuida do banco <b>SQLite</b>. O catálogo vem do estocador, e a integração de Pix e cartão é com o <b>Mercado Pago</b>.</p>
           <p class="projeto-imagem">Captura do catálogo público.</p>
           <p class="projeto-codigo">Código privado</p>
           <a class="projeto-link" href="https://fantasias.clasure.com.br" target="_blank" rel="noopener noreferrer">Visitar a Casa Reke</a>
@@ -168,47 +175,52 @@
     </section>
 
     <section class="lista abertos" aria-label="Projetos com código aberto">
-        <article class="projeto">
+        <article class="projeto" data-cor="#0f1a2e" data-tinta="#e6edf7">
           <img src="assets/projects/api-shopcar.webp?v=2" alt="Saída do parser da API Shopcar Clasure em um anúncio fictício" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>API Shopcar Clasure</h3>
-          <p class="projeto-tag">Node.js / Playwright</p>
+          <p class="projeto-tag">Node.js / Playwright / SQLite</p>
           <p class="projeto-descricao">API que captura anúncios do Shopcar para agilizar o cadastro de veículos no estoque das vitrines, com parser, fila serial e configuração privada por empresa.</p>
+          <p class="projeto-como"><b>Node.js</b> com <b>Playwright</b> controlando um Chromium, que abre o anúncio. Um parser próprio extrai os dados, os pedidos entram numa fila, um de cada vez, e o <b>SQLite</b> guarda o cache. Licença MIT.</p>
           <p class="projeto-imagem">Saída real do parser, com um anúncio fictício.</p>
           <p class="projeto-codigo">Código aberto</p>
           <a class="projeto-link" href="https://github.com/kadubxllini/api-shopcar-clasure" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto">
+        <article class="projeto" data-cor="#f0b38a" data-tinta="#24140a">
           <img src="assets/projects/jarvis.webp?v=2" alt="Interface de Jarvis Acadêmico" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>Jarvis Acadêmico</h3>
-          <p class="projeto-tag">Python / RAG</p>
-          <p class="projeto-descricao">Consulta de PDFs com RAG, tarefas e estudos em Python.</p>
+          <p class="projeto-tag">Python / Gradio / ChromaDB / SQLite</p>
+          <p class="projeto-descricao">Assistente para a faculdade: responde perguntas sobre os PDFs das matérias e cuida de tarefas, agenda e plano de estudos. Feito para a disciplina de Inteligência Artificial da UFMS.</p>
+          <p class="projeto-como"><b>Python</b> com interface em <b>Gradio</b>. O <b>ChromaDB</b> acha nos PDFs os trechos que respondem à pergunta, técnica chamada RAG, e o <b>SQLite</b> guarda tarefas e agenda. As respostas vêm do modelo <b>Qwen 2.5</b>.</p>
           <p class="projeto-imagem">Interface real em ambiente local de demonstração.</p>
           <p class="projeto-codigo">Código aberto</p>
           <a class="projeto-link" href="https://github.com/kadubxllini/projeto_jarvis" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto">
+        <article class="projeto" data-cor="#d8cfc4" data-tinta="#1a1a1a">
           <img src="assets/projects/vestebem.webp?v=2" alt="Página inicial do site VesteBem" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>VesteBem</h3>
           <p class="projeto-tag">Java / Spring Boot / Vue.js / PostgreSQL</p>
-          <p class="projeto-descricao">E-commerce acadêmico feito em equipe com Java, Spring Boot, Vue.js e PostgreSQL.</p>
+          <p class="projeto-descricao">Loja virtual feita em equipe para a disciplina de Programação Web, com catálogo, carrinho, pedidos e avaliações de produtos.</p>
+          <p class="projeto-como">API em <b>Java 21</b> com <b>Spring Boot</b> e login por JWT. A loja é em <b>Vue.js</b>, os dados ficam em <b>PostgreSQL</b>, e há arquivos de <b>Docker</b> para subir o ambiente.</p>
           <p class="projeto-imagem">Interface real do VesteBem executada localmente.</p>
           <p class="projeto-codigo">Código aberto</p>
           <a class="projeto-link" href="https://github.com/gDABLIUolf/progweb-lojaonline" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto">
+        <article class="projeto" data-cor="#ffd33d" data-tinta="#10294f">
           <img src="assets/projects/radar.webp?v=2" alt="Interface de RADAR Trainner" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>RADAR Trainner</h3>
-          <p class="projeto-tag">Python / Flask</p>
-          <p class="projeto-descricao">Propostas, relatórios e rotinas administrativas em Python e Flask.</p>
+          <p class="projeto-tag">Python / Flask / SQLite</p>
+          <p class="projeto-descricao">Painel para acompanhar empresas e processos de recrutamento: vagas, etapas, selecionadoras, contatos e lembretes. O relatório diário mostra quem fez cada mudança.</p>
+          <p class="projeto-como"><b>Python</b> e <b>Flask</b> no servidor, <b>SQLite</b> no banco e telas em HTML, CSS e <b>JavaScript</b> próprios, sem framework. No servidor, roda com <b>Gunicorn</b>.</p>
           <p class="projeto-imagem">Painel real com dados fictícios.</p>
           <p class="projeto-codigo">Código aberto</p>
           <a class="projeto-link" href="https://github.com/kadubxllini/radar-trainner" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
         </article>
-        <article class="projeto">
+        <article class="projeto" data-cor="#5142c9" data-tinta="#ffffff">
           <img src="assets/projects/presenca.webp?v=2" alt="Interface de Controle de Faltas" width="1366" height="768" loading="lazy" decoding="async" />
           <h3>Controle de Faltas</h3>
-          <p class="projeto-tag">Node.js / SQLite</p>
-          <p class="projeto-descricao">Acompanhamento das faltas nas disciplinas da faculdade, com Node.js e SQLite.</p>
+          <p class="projeto-tag">Node.js / Express / SQLite</p>
+          <p class="projeto-descricao">Painel para acompanhar as faltas nas disciplinas da faculdade e saber quanto ainda dá para faltar em cada uma.</p>
+          <p class="projeto-como"><b>Node.js</b> e <b>Express</b> no servidor, <b>SQLite</b> para guardar os registros e HTML, CSS e <b>JavaScript</b> puro na tela.</p>
           <p class="projeto-imagem">Painel real com dados fictícios.</p>
           <p class="projeto-codigo">Código aberto</p>
           <a class="projeto-link" href="https://github.com/kadubxllini/presenca" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
@@ -303,25 +315,22 @@
     <p class="gigante" aria-hidden="true">BELLINI</p>
   </footer>
 
-  <dialog id="detalhe" aria-labelledby="det-titulo">
-    <button type="button" class="redondo fechar" aria-label="Fechar"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  <dialog id="detalhe" tabindex="-1" autofocus aria-labelledby="det-titulo">
+    <button type="button" class="redondo fechar" aria-label="Fechar projeto"><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <h2 id="det-titulo"></h2>
     <div class="det-grade">
-      <img id="det-img" alt="" width="1366" height="768" />
+      <figure><img id="det-img" alt="" width="1366" height="768" decoding="sync" /><figcaption id="det-cap"></figcaption></figure>
       <div class="det-texto">
-        <p class="mono" id="det-n"></p>
-        <h2 id="det-titulo"></h2>
         <p id="det-desc"></p>
-        <dl>
-          <div><dt class="mono">Feito com</dt><dd id="det-tag"></dd></div>
-          <div><dt class="mono">Código</dt><dd id="det-cod"></dd></div>
-          <div><dt class="mono">Imagem</dt><dd id="det-cap"></dd></div>
-        </dl>
-        <div class="det-acoes">
-          <a class="pilula" id="det-link" target="_blank" rel="noopener noreferrer"><span></span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
-          <button type="button" id="det-prox">Próximo projeto <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></button>
+        <a class="pilula" id="det-link" target="_blank" rel="noopener noreferrer"><span></span> <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+        <div class="det-feito">
+          <h3>Como foi feito</h3>
+          <p id="det-como"></p>
+          <p id="det-cod"></p>
         </div>
       </div>
     </div>
+    <button type="button" id="det-prox"><span>Próximo projeto</span><strong></strong><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></button>
   </dialog>
 </body>
 

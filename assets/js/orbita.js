@@ -289,6 +289,16 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
   });
   $('.leg-abrir').addEventListener('click', () => abrir(primeiro + atual, caixa(cartoes[atual])));
 
+  // onde está o cartão de um projeto; se pedirem, a roleta vai até ele na hora, sem passar pelos outros
+  palco.acharCartao = async (i, ir) => {
+    if (ir) {
+      scrollTo({ top: topoPalco + innerHeight * (1 + i * PASSO), behavior: 'instant' });
+      rolagem = scrollY; pAntes = null; flexao = impulso = 0; entrada = 1;
+      for (let k = 0; k < 2; k++) await new Promise((ok) => requestAnimationFrame(ok));
+    }
+    return cartoes[i].visible ? caixa(cartoes[i]) : null;
+  };
+
   let tudo = figura ? 0 : 1;
   $('.revelar')?.addEventListener('click', (e) => {
     tudo = tudo ? 0 : 1;
