@@ -31,6 +31,19 @@ const CAMPO = /* glsl */ `
 `;
 
 const VERT = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+/* Cartão como folha: enrola num cilindro (uCurva) e a ponta que vem atrás se atrasa e torce (uFlexao) */
+const VERT_FOLHA = /* glsl */ `
+  varying vec2 vUv; varying float vLuz; uniform float uCurva, uFlexao;
+  void main(){
+    vUv = uv; vec3 p = position;
+    float c = max(uCurva, .001), a = c*p.x, f = abs(uFlexao);
+    p.x = sin(a)/c; p.z = (cos(a)-1.)/c;
+    float w = smoothstep(-.35,.5, position.x*sign(uFlexao));
+    p.z -= f*w*w*(.2 + position.y*.26);
+    p.x -= uFlexao*w*w*.035;
+    vLuz = -f*w*(.2 + position.y*.2);
+    gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.);
+  }`;
 const VERT_TELA = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy,0.,1.); }`;
 
 const FRAG_RASTRO = /* glsl */ `
@@ -44,7 +57,11 @@ const FRAG_RASTRO = /* glsl */ `
   }`;
 
 const FRAG_CARTAO = CAMPO + /* glsl */ `
-  varying vec2 vUv; uniform sampler2D uImg; uniform float uRev, uAlfa, uSemente;
+  varying vec2 vUv; varying float vLuz; uniform sampler2D uImg; uniform float uRev, uAlfa, uSemente, uNitidez;
+  // 4 amostras por pixel no nível mais nítido da textura: encolhe sem borrar as letras nem serrilhar
+  vec3 nitida(vec2 u){ vec2 a = dFdx(vUv), b = dFdy(vUv);
+    return (texture2D(uImg,u+a*.125+b*.375,-1.).rgb + texture2D(uImg,u-a*.125-b*.375,-1.).rgb
+          + texture2D(uImg,u+a*.375-b*.125,-1.).rgb + texture2D(uImg,u-a*.375+b*.125,-1.).rgb)*.25; }
   float lum(vec2 u){ return dot(texture2D(uImg,u).rgb, vec3(.3,.59,.11)); }
   void main(){
     vec2 prop = vec2(${PROP.toFixed(4)},1.);
@@ -64,7 +81,10 @@ const FRAG_CARTAO = CAMPO + /* glsl */ `
     vec2 g = rumo(gl_FragCoord.xy/uRes);
     float borda = exp(-abs(v-LINHA)*9.)*(1.-max(proprio,uTudo));
     vec2 des = g*borda*.028;
-    vec3 foto = vec3(texture2D(uImg,vUv+des*1.6).r, texture2D(uImg,vUv+des).g, texture2D(uImg,vUv+des*.4).b);
+    vec3 foto = nitida(vUv+des);
+    foto = clamp(foto + (foto - texture2D(uImg,vUv+des,.6).rgb)*uNitidez, 0., 1.); // devolve o contraste das letras
+   
+    foto.r = mix(foto.r, texture2D(uImg,vUv+des*1.6).r, borda); foto.b = mix(foto.b, texture2D(uImg,vUv+des*.4).b, borda);
 
     // versão planta técnica
     vec2 px = max(fwidth(vUv)*.8, vec2(1./1366.,1./768.));
@@ -81,7 +101,7 @@ const FRAG_CARTAO = CAMPO + /* glsl */ `
     vec3 col = mix(planta, foto, cor);
     float fio = smoothstep(-aa*2.4,-aa*1.2,sd);
     col = mix(col, mix(vec3(.72,.80,.92), vec3(.98), uClaro), fio*.5);
-    gl_FragColor = vec4(col, forma*uAlfa*mix(.9,1.,cor));
+    gl_FragColor = vec4(col*(1.+vLuz), forma*uAlfa*mix(.9,1.,cor));
   }`;
 
 const FRAG_FIGURA = CAMPO + /* glsl */ `
@@ -147,7 +167,7 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
   const carregador = new THREE.TextureLoader();
   const textura = async (url) => {
     const t = await carregador.loadAsync(url);
-    t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
+    t.anisotropy = Math.min(16, r.capabilities.getMaxAnisotropy());
     return t;
   };
   const [figTex, ...texs] = await Promise.all([figura ? textura('assets/figura.webp?v=9') : null, ...projetos.map((p) => textura(p.img))]);
@@ -159,14 +179,12 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
   }));
   if (fig) cena.add(fig);
 
-  /* Cartões: vidro levemente curvo, largura 1 */
-  const geo = new THREE.PlaneGeometry(1, 1 / PROP, 32, 1);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) pos.setZ(i, -0.42 * pos.getX(i) * pos.getX(i));
+  /* Cartões: folhas de largura 1, dobradas no shader */
+  const geo = new THREE.PlaneGeometry(1, 1 / PROP, 40, 8);
   const cartoes = texs.map((t, i) => {
     const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: FRAG_CARTAO, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { ...comum, uImg: { value: t }, uRev: { value: 0 }, uAlfa: { value: 1 }, uSemente: { value: i * 3.7 } },
+      vertexShader: VERT_FOLHA, fragmentShader: FRAG_CARTAO, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+      uniforms: { ...comum, uImg: { value: t }, uRev: { value: 0 }, uAlfa: { value: 1 }, uSemente: { value: i * 3.7 }, uCurva: { value: 0.84 }, uFlexao: { value: 0 }, uNitidez: { value: 0.55 } },
     }));
     m.userData.i = i;
     cena.add(m);
@@ -193,7 +211,7 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
   };
   function medir() {
     W = tela.clientWidth; H = tela.clientHeight; LM = (ALT * W) / H; retrato = W < H * 0.95;
-    r.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
     r.setSize(W, H, false);
     r.getDrawingBufferSize(comum.uRes.value);
     cam.aspect = W / H; cam.updateProjectionMatrix();
@@ -258,7 +276,7 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
     const p = new THREE.Vector3(), q = tela.getBoundingClientRect();
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (const [a, b] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) {
-      p.set(a, b / PROP, -0.105).applyMatrix4(m.matrixWorld).project(cam);
+      p.set(a, b / PROP, -0.045).applyMatrix4(m.matrixWorld).project(cam);
       const x = ((p.x + 1) / 2) * W, y = ((1 - p.y) / 2) * H;
       x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
     }
@@ -278,7 +296,7 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
   });
 
   /* Quadro */
-  let entrada = calmo ? 1 : 0;
+  let entrada = calmo ? 1 : 0, pAntes = null, flexao = 0, impulso = 0;
   let antes = performance.now(), T = 0, giro = 0, rolagem = scrollY, px = 0, py = 0, pincelOn = false, marcado = null;
   const A = new THREE.Vector2(), B = new THREE.Vector2();
 
@@ -293,7 +311,15 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
     const s = Math.max(0, (rolagem - topoPalco) / innerHeight);
     const h = limitar(s);                              // 0 abertura, 1 galeria
     const bruto = limitar((s - 1) / PASSO, 0, N - 1);
-    const p = Math.floor(bruto) + suave(((bruto % 1) - 0.2) / 0.6); // cada projeto descansa um pouco
+    // cada projeto descansa um pouco, sem travar de vez
+    const p = Math.floor(bruto) + mix(bruto % 1, suave(((bruto % 1) - 0.12) / 0.76), 0.8);
+    // a flexão segue a velocidade por uma mola: dobra ao passar e balança de leve ao parar
+    if (!calmo && dt > 0) {
+      const puxa = limitar((p - (pAntes ?? p)) / dt / 2.2, -1, 1);
+      impulso += ((puxa - flexao) * 110 - impulso * 12) * dt;
+      flexao += impulso * dt;
+    }
+    pAntes = p;
 
     /* pincel: cursor, ou um passeio automático quando ninguém mexe */
     const parado = agora - rato.quando > 2600;
@@ -342,13 +368,16 @@ export async function iniciar({ palco, projetos, primeiro = 0, figura = false, a
       const th = (i / G) * Math.PI * 2 - 0.45 + giro + h * 0.8;
       const [ox, oy, oz] = noAnel ? naOrbita(th) : [LM, 0, -4];
       const sd = Math.min(ad, 1);
-      const gx = retrato ? d * LM * 0.95 : -LM * 0.2 + d * (larg * 0.93 + LM * 0.045);
+      const lado = limitar(d, -1, 1), passa = Math.sin(sd * Math.PI); // passa: 1 no meio do caminho
+      const gx = retrato ? d * LM * 0.93 : -LM * 0.02 + d * (larg * 0.9 + LM * 0.055);
       const gy = (retrato ? 0.9 : 0.95) - sd * 0.1;
-      m.position.set(mix(ox, gx, t), mix(oy, gy, t) + Math.sin(t * Math.PI) * 0.5, mix(oz, -sd * 1.1, t));
-      m.rotation.set(mix(-0.04, my * 0.08, t), mix(Math.sin(th) * 0.62, 0.1 - limitar(d, -1.5, 1.5) * 0.28 + mx * 0.12, t), mix(-Math.sin(th) * 0.09 + 0.02, Math.sin(t * Math.PI) * 0.14, t));
-      m.scale.setScalar(mix(lo, larg * (1 - sd * 0.06), t));
+      m.position.set(mix(ox, gx, t), mix(oy, gy, t) + Math.sin(t * Math.PI) * 0.5, mix(oz, -sd * 0.5, t));
+      m.rotation.set(mix(-0.04, my * 0.08, t), mix(Math.sin(th) * 0.62, lado * 0.3 + Math.sign(d) * passa * 0.16 - 0.04 + mx * 0.1, t), mix(-Math.sin(th) * 0.09 + 0.02, Math.sin(t * Math.PI) * 0.14, t));
+      m.scale.setScalar(mix(lo, larg * (1 - suave(sd) * 0.2), t));
       m.renderOrder = Math.round(m.position.z * 100) || 1;
       const uu = m.material.uniforms;
+      uu.uCurva.value = mix(0.84, 0.36 + sd * 0.4 + passa * 0.75 + Math.abs(flexao) * 0.35, t);
+      uu.uFlexao.value = flexao * t;
       uu.uAlfa.value = (noAnel ? 1 : t) * suave(entrada * 1.8 - i * 0.1);
       uu.uRev.value = suave((h - 0.4 - Math.min(i, 5) * 0.03) / 0.45);
       m.visible = uu.uAlfa.value > 0.01 && Math.abs(m.position.x) < LM * 1.3;
