@@ -1,6 +1,6 @@
 // Dados dos projetos vêm do próprio HTML (.lista), que também serve de plano B sem WebGL.
-import { iniciarPagina } from './pagina.js?v=orbita-66';
-import { ensaiarFenda, trocarComFenda } from './fenda.js?v=orbita-66';
+import { iniciarPagina } from './pagina.js?v=orbita-67';
+import { ensaiarFenda, trocarComFenda } from './fenda.js?v=orbita-67';
 
 const $ = (s) => document.querySelector(s);
 const raiz = document.documentElement;
@@ -12,12 +12,15 @@ export const projetos = [...document.querySelectorAll('.projeto')].map((el) => (
   como: el.querySelector('.projeto-como').innerHTML,
   cor: el.dataset.cor,
   tinta: el.dataset.tinta,
-  cap: el.querySelector('.projeto-imagem').textContent,
   cod: el.querySelector('.projeto-codigo').textContent,
   img: el.querySelector('img').getAttribute('src'),
-  alt: el.querySelector('img').alt,
   link: el.querySelector('.projeto-link').href,
   rotulo: el.querySelector('.projeto-link').textContent,
+  // a capa é a primeira foto; as outras vêm da lista .projeto-fotos
+  fotos: [
+    { img: el.querySelector('img').getAttribute('src'), alt: el.querySelector('img').alt, cap: el.querySelector('.projeto-imagem').textContent },
+    ...[...el.querySelectorAll('.projeto-fotos a')].map((a) => ({ img: a.getAttribute('href'), alt: a.dataset.alt, cap: a.textContent })),
+  ],
 }));
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,6 +78,36 @@ function encaixar() {
 addEventListener('resize', () => { if (dlg.open) encaixar(); });
 document.fonts.ready.then(() => { if (dlg.open) encaixar(); });
 
+/* Fotos do projeto: a principal em cima e as miniaturas ao lado da legenda */
+let foto = 0;
+function mostrarFoto(k, suave = true) {
+  const { fotos } = projetos[aberto], img = $('#det-img');
+  foto = k;
+  img.src = fotos[k].img;
+  img.alt = fotos[k].alt;
+  $('#det-cap').textContent = fotos[k].cap;
+  [...$('#det-fotos').children].forEach((b, n) => b.setAttribute('aria-pressed', n === k));
+  if (suave && !calmo) img.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+}
+function montarFotos({ fotos }) {
+  const varias = fotos.length > 1;
+  $('.det-grade figure').classList.toggle('varias', varias);
+  $('#det-fotos').replaceChildren(...(varias ? fotos : []).map((f, k) => {
+    const b = document.createElement('button'), mini = new Image();
+    b.type = 'button';
+    b.setAttribute('aria-label', `Foto ${k + 1} de ${fotos.length}: ${f.cap}`);
+    mini.src = f.img; mini.alt = '';
+    b.append(mini);
+    b.addEventListener('click', () => mostrarFoto(k));
+    return b;
+  }));
+  mostrarFoto(0, false);
+}
+$('#det-img').addEventListener('click', () => {
+  const { length } = projetos[aberto].fotos;
+  if (length > 1) mostrarFoto((foto + 1) % length);
+});
+
 function preencher(i) {
   aberto = i;
   const p = projetos[i], q = projetos[(i + 1) % projetos.length];
@@ -83,9 +116,7 @@ function preencher(i) {
   $('#det-desc').textContent = p.desc;
   $('#det-como').innerHTML = p.como;
   $('#det-cod').textContent = p.cod;
-  $('#det-cap').textContent = p.cap;
-  $('#det-img').src = p.img;
-  $('#det-img').alt = p.alt;
+  montarFotos(p);
   $('#det-link').href = p.link;
   $('#det-link span').textContent = p.rotulo;
   vestir($('#det-prox'), q);
@@ -171,6 +202,7 @@ async function fechar() {
   if (fechando || trocando) return;
   if (calmo) { dlg.close(); return; }
   fechando = true;
+  if (foto) mostrarFoto(0, false); // volta para a capa, que é a imagem do cartão
   const segunda = aberto >= corte, palco = palcos[segunda ? 1 : 0], feitas = [];
   const animar = (el, quadros, opcoes) => { const a = el.animate(quadros, { fill: 'forwards', ...opcoes }); feitas.push(a); return a; };
   try {
@@ -235,7 +267,7 @@ const roletas = [
   { palco: palcos[1], projetos: projetos.slice(corte), primeiro: corte },
 ];
 try {
-  const { iniciar, altura } = await import('./orbita.js?v=orbita-66');
+  const { iniciar, altura } = await import('./orbita.js?v=orbita-67');
   for (const { palco, projetos: ps } of roletas) {
     palco.style.setProperty('--altura-palco', altura(ps.length));
   }

@@ -174,6 +174,8 @@ html:not(.pronta) .chave { visibility: hidden; }
 .projeto h3 { font-size: 1.6rem; line-height: 1.2; font-weight: 500; letter-spacing: -.04em; }
 .projeto-tag, .projeto-imagem, .projeto-codigo { color: var(--suave); font-size: .9rem; }
 .projeto-descricao, .projeto-como { margin: .7rem 0; }
+.projeto-fotos { margin: .5rem 0; padding: 0; list-style: none; font-size: .9rem; }
+.projeto-fotos a { color: var(--suave); text-decoration: underline; text-underline-offset: .25em; }
 .projeto-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 500; }
 
 /* Seções */
@@ -280,9 +282,18 @@ dialog::backdrop { background: none; }
 figcaption, #det-cod { color: var(--suave); font-size: .875rem; line-height: 1.3; }
 /* a imagem usa toda a altura que sobra, sem cortar, encostada na borda direita */
 .det-grade figure { container-type: size; order: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; }
-#det-img, figcaption { width: min(100cqw, (100cqh - 1.9rem) * 1.7786); }
+#det-img, figcaption { width: min(100cqw, (100cqh - var(--rodape, 1.9rem)) * 1.7786); }
 #det-img { position: relative; z-index: 1; border-radius: 12px 0 0 12px; transform-origin: 0 0; }
 figcaption { margin-top: .6rem; }
+/* com mais de uma foto, a legenda divide a linha com as miniaturas */
+.varias { --rodape: 3.75rem; }
+.varias #det-img { cursor: pointer; }
+.varias figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-right: .75rem; }
+#det-fotos { flex: none; display: flex; gap: .5rem; }
+#det-fotos button { height: 3.1rem; padding: 2px; border-radius: 8px; border: 2px solid transparent; opacity: .72; transition: opacity .2s, border-color .2s; }
+#det-fotos img { display: block; height: 100%; width: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 0 0; border-radius: 4px; }
+#det-fotos button:hover { opacity: 1; }
+#det-fotos [aria-pressed="true"] { opacity: 1; border-color: var(--tinta); }
 #det-prox { flex: none; display: flex; align-items: center; gap: 1.5rem; width: 100%; min-height: 4.75rem; padding: .75rem var(--lado); text-align: left; color: var(--tinta); background: var(--cor); }
 #det-prox > span { flex: none; font-size: 1rem; font-weight: 500; }
 #det-prox strong { font-size: clamp(1.5rem, 3vw, 2.9rem); line-height: 1; }
@@ -333,8 +344,15 @@ figcaption { margin-top: .6rem; }
   .fechar { top: .9rem; }
   .det-grade { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min(9.5rem, 17.5vh), 1fr) auto; row-gap: .9rem; padding: 1rem 0 1rem var(--lado); }
   .det-grade figure { order: 0; }
-  #det-img { width: 100%; height: min(56.23cqw, 100cqh - 1.5rem); object-fit: cover; object-position: 0 0; }
+  #det-img { width: 100%; height: min(56.23cqw, 100cqh - var(--rodape, 1.5rem)); object-fit: cover; object-position: 0 0; }
   figcaption { width: 100%; margin-top: .4rem; padding-right: var(--lado); font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .det-grade:has(.varias) { grid-template-rows: minmax(min(12.5rem, 25vh), 1fr) auto; }
+  .varias { --rodape: 3.35rem; }
+  .varias figcaption { gap: .75rem; padding-right: var(--lado); white-space: normal; }
+  #det-cap { min-width: 0; }
+  #det-fotos { gap: .15rem; }
+  #det-fotos button { width: 3rem; height: 2.75rem; padding: .4rem 2px; border-radius: 6px; }
+  #det-fotos img { width: 100%; }
   .det-texto { padding-right: var(--lado); font-size: calc(1rem * var(--t, 1)); line-height: 1.42; gap: calc(1rem * var(--t, 1)); }
   .det-feito { margin-top: 0; }
   #det-prox { min-height: 4rem; gap: .9rem; }
